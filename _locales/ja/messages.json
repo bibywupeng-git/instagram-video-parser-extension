@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Instagram Video Parser"
+  },
+  "appDesc": {
+    "message": "Instagram動画URLの解析と処理のためのシンプルなブラウザ拡張機能。"
+  }
+}

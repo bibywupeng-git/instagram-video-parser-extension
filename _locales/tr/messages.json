@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Instagram Video Parser"
+  },
+  "appDesc": {
+    "message": "Instagram video URL'lerini ayrıştırmak ve işlemek için basit bir tarayıcı uzantısı."
+  }
+}

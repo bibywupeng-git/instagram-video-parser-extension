@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Instagram影片解析器"
+  },
+  "appDesc": {
+    "message": "一個簡單的瀏覽器延伸，用於解析和處理Instagram影片URL。"
+  }
+}

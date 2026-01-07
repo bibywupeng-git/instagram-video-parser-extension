@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Instagram Video Parser"
+  },
+  "appDesc": {
+    "message": "Простое расширение браузера для парсинга и обработки URL-адресов видео Instagram."
+  }
+}
