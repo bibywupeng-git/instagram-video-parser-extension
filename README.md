@@ -1,90 +1,106 @@
 # Instagram Video Parser Extension
 
-A lightweight Chrome extension for parsing Instagram **video** URLs and redirecting them to the GrabClip web tool for further processing.
+Instagram Video Parser is a lightweight browser extension designed to help users analyze and work with Instagram video page URLs.
 
-This project is designed for technical users and developers who need a simple way to extract Instagram video information for downstream handling.
+The extension runs locally in the browser and only works when the user actively interacts with it. It does not perform background crawling or broad page interception.
 
----
+## Main Features
 
-## ✨ Features
+- Parse Instagram video page URLs
+- Extract structured video-related information from the current page
+- Add a simple action button on supported Instagram video pages
+- Open the corresponding GrabClip page for further processing
+- Run with a reduced permission set for a cleaner and more privacy-friendly extension design
 
-- Detects Instagram **video** URLs (posts and reels)
-- Adds a quick action button **only on video content**
-- Extracts required media information for video parsing
-- Redirects video URLs to the GrabClip web tool for further processing
-- No data storage, no background tracking
+## How It Works
 
----
+When the user clicks the extension icon, or clicks the action button inserted on a supported Instagram video page, the extension reads the current public video page URL and opens the corresponding GrabClip page in a new tab.
 
-## 🛠 How It Works
+Example continuation page:
 
-1. Open an Instagram **video** post or reel page.
-2. The extension injects an action button next to the video player.
-3. Click the button to extract the video media information.
-4. A new browser tab opens and redirects the request to the GrabClip web tool.
+`https://www.grabclip.com/instagram`
 
-The GrabClip web page then handles further processing of the video URL.
+## Permissions
 
----
+This extension uses a minimal permission set:
 
-## 🔐 Permissions
+- `activeTab` — used only when the user actively clicks the extension
+- `host_permissions` for `*.instagram.com` — used to work on supported Instagram pages
 
-This extension requires the `webRequest` API to properly detect and parse Instagram video media requests.
+Compared with earlier versions, this release reduces permissions and does **not** require `webRequest`.
 
-In some cases, Instagram video parsing requires access to the current session context.
-For this purpose, the extension may temporarily access session-related request data.
+## Privacy
 
-**The extension does NOT store, log, transmit, or persist the user's session ID.**
+- No user account is required
+- No personal data is collected
+- No browsing history is harvested
+- No background monitoring is performed
+- The extension only processes publicly available information from the active Instagram page when triggered by the user
 
-All session-related data is used **only in memory** and **only for video parsing purposes**.
-No personal data is collected or saved.
+## Supported Pages
 
----
+Currently supported:
 
-## ⚠️ Limitations
+- Instagram Reel pages
+- Instagram video-related public page URLs that the extension can detect and parse
 
-- This extension supports **video content only**.
-- Image posts, carousels, and other non-video media types are not supported.
-- The action button will only appear on pages containing playable video content.
+## Project Structure
 
----
+```text
+.
+├── _locales/                # Localization files
+├── analyzers/
+│   ├── base.js              # Base analyzer
+│   └── instagram.js         # Instagram page analyzer
+├── icons/                   # Extension icons
+├── background.js            # Background service worker
+├── content.js               # Content script
+├── manifest.json            # Chrome Extension Manifest V3
+└── README.md
+```
+## Installation for Development
 
-## 🌐 Integration
+1. Download or clone this repository
+2. Open `chrome://extensions/`
+3. Enable **Developer mode**
+4. Click **Load unpacked**
+5. Select the project folder
 
-Parsed video requests are redirected to the GrabClip web tool for further handling:
+## Usage
 
-https://grabclip.com/instagram
+1. Open a supported Instagram video page
+2. Click the extension icon in the browser toolbar  
+   or use the action button injected on the page
+3. The extension extracts the current video page URL
+4. A GrabClip page opens in a new tab for the next step
 
----
+## Technical Notes
 
-## 📦 Installation
+- Built with Chrome Extension Manifest V3
+- Uses a background service worker
+- Uses content scripts on supported Instagram pages
+- Uses localized extension metadata via `_locales`
 
-This extension is **not distributed via the Chrome Web Store**.
+## Browser Compatibility
 
-To install locally:
+- Google Chrome
+- Other Chromium-based browsers that support Manifest V3
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/your-username/instagram-video-parser-extension.git
-    ```
-2. Open Chrome and navigate to:
-    ```bash
-    chrome://extensions
-    ```
-3. Enable Developer mode
+## Release Notes
 
-4. Click Load unpacked
+### v1.0.3
 
-5. Select the project directory
+- Reduced extension permissions
+- Removed unnecessary `webRequest` permission usage
+- Aligned permission strategy with other GrabClip-related extensions
+- Kept the extension focused on user-triggered URL parsing
 
-## 📄 License
+## Related Link
 
-This project is licensed under the MIT License. 
+GrabClip Instagram page:
 
-## ⚠️ Disclaimer
+`https://www.grabclip.com/instagram`
 
-This project is not affiliated with, endorsed by, or sponsored by Instagram, Meta, or any related entities.
+## License
 
-This extension is intended for educational and technical demonstration purposes only.
-Users are solely responsible for ensuring compliance with applicable laws and the
-terms of service of the platforms they interact with.
+MIT License

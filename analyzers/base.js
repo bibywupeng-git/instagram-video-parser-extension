@@ -79,28 +79,6 @@ class BaseAnalyzer {
         // 在回调内部构建URL并打开新窗口
         let targetUrl = `https://grabclip.com/${platform.name}/${langCode}/?url=${encodeURIComponent(videoPageInfo.url)}`;
 
-        if (platform.needCookie) {
-          const urlParams = [];
-          const cookieDataKey = `cookieData_${platform.name}`;
-          const cookieData = await chrome.storage.local.get([cookieDataKey]);
-          const storageCookieDict = cookieData[cookieDataKey]?.cookies || {};
-
-          if (storageCookieDict && Object.keys(storageCookieDict).length > 0) {
-            platform.cookieKeys.forEach((element) => {
-              if (storageCookieDict[element.name]) {
-                urlParams.push(
-                  `${element.paramName}=${encodeURIComponent(
-                    storageCookieDict[element.name]
-                  )}`
-                );
-              }
-            });
-          }
-          // 添加urlParams到URL
-          if (urlParams.length > 0) {
-            targetUrl += `&${urlParams.join("&")}`;
-          }
-        }
         // 打开新窗口
         window.open(targetUrl, "_blank");
       } else {
